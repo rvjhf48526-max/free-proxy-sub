@@ -13,48 +13,51 @@ permissions:
   contents: write
 env:
   TZ: Asia/Shanghai
-  ENABLE_SPECIAL_PROTOCOLS: "true"
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-          architecture: "x64"
-      - name: Clone aggregator and install deps
+      - name: Fetch and merge public free subscriptions
         run: |
-          git clone --depth 1 https://github.com/wzdnzd/aggregator /tmp/aggregator
-          pip3 install -r /tmp/aggregator/requirements.txt
-      - name: Collect free nodes (alive-checked, fallback skip-check)
-        run: |
-          cd /tmp/aggregator
-          timeout 1500 python -u subscribe/collect.py --all --overwrite -p 3 -n 128 -d 3000 -t clash v2ray 2>&1 | tee /tmp/collect1.log || true
-          ls -la data/ || true
-          if [ ! -s data/clash.yaml ]; then
-            echo "alive-check produced nothing, retry with --skip"
-            timeout 1500 python -u subscribe/collect.py --all --overwrite --skip -p 3 -n 128 -t clash v2ray 2>&1 | tee /tmp/collect2.log || true
-            ls -la data/ || true
-          fi
-      - name: Publish subscription files
-        if: always()
-        run: |
-          mkdir -p sub
-          rm -f sub/clash.yaml sub/v2ray.txt
-          [ -s /tmp/aggregator/data/clash.yaml ] && cp /tmp/aggregator/data/clash.yaml sub/clash.yaml
-          [ -s /tmp/aggregator/data/v2ray.txt ] && cp /tmp/aggregator/data/v2ray.txt sub/v2ray.txt
-          {
-            echo "updated: $(date '+%Y-%m-%d %H:%M %Z')"
-            echo "clash_nodes: $(grep -c 'name:' sub/clash.yaml 2>/dev/null || echo 0)"
-            echo "v2ray_bytes: $(wc -c < sub/v2ray.txt 2>/dev/null || echo 0)"
-            echo "data_files:"
-            ls -la /tmp/aggregator/data/ 2>/dev/null || true
-            echo "--- collect log tail ---"
-            tail -n 60 /tmp/collect1.log 2>/dev/null || true
-            tail -n 60 /tmp/collect2.log 2>/dev/null || true
-          } > sub/STATUS.txt
+          mkdir -p sub /tmp/src
+          curl -fsSL --max-time 60 https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml -o /tmp/src/clash.yaml || true
+          curl -fsSL --max-time 60 https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub -o /tmp/src/pawdroid.b64 || true
+          curl -fsSL --max-time 60 https://raw.githubusercontent.com/DaBao-Lee/V2RayN-NodeShare/main/base64 -o /tmp/src/dabao.b64 || true
+          python3 - <<'PY'
+          import base64, os, re
+          lines = []
+          for f in ["/tmp/src/pawdroid.b64", "/tmp/src/dabao.b64"]:
+              try:
+                  raw = open(f).read().strip()
+                  text = base64.b64decode(raw + "=" * (-len(raw) % 4)).decode("utf-8", "ignore")
+                  lines += [l.strip() for l in text.splitlines() if "://" in l]
+              except Exception as e:
+                  print(f, "decode failed", e)
+          seen, uniq = set(), []
+          for l in lines:
+              key = l.split("#")[0]
+              if key not in seen:
+                  seen.add(key); uniq.append(l)
+          print("v2ray merged lines:", len(uniq))
+          if uniq:
+              open("sub/v2ray.txt", "w").write(base64.b64encode("\n".join(uniq).encode()).decode())
+          clash = "/tmp/src/clash.yaml"
+          nodes = 0
+          if os.path.exists(clash):
+              content = open(clash, encoding="utf-8", errors="ignore").read()
+              nodes = len(re.findall(r"^\s*-\s*\{?\s*name:", content, re.M)) or content.count("name:")
+              if nodes > 0:
+                  open("sub/clash.yaml", "w").write(content)
+          print("clash nodes:", nodes)
+          with open("sub/STATUS.txt", "w") as s:
+              import datetime
+              s.write(f"updated: {datetime.datetime.now():%Y-%m-%d %H:%M %Z}\n")
+              s.write(f"clash_nodes: {nodes}\n")
+              s.write(f"v2ray_lines: {len(uniq)}\n")
+              s.write("sources: awesome-vpn/awesome-vpn, Pawdroid/Free-servers, DaBao-Lee/V2RayN-NodeShare\n")
+          PY
           cat sub/STATUS.txt
       - name: Commit back
         if: always()
@@ -67,4 +70,4 @@ jobs:
           git push
       - name: Fail if no nodes
         run: |
-          test -s sub/clash.yaml && grep -q 'name:' sub/clash.yaml
+          test -s sub/clash.yaml && grep -q 'name:' sub/clash.yaml && test -s sub/v2ray.txt
