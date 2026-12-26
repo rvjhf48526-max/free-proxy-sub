@@ -1,0 +1,67 @@
+name: Free Proxy Sub
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/free-proxy-sub.yml"
+concurrency:
+  group: free-proxy-sub
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  TZ: Asia/Shanghai
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          architecture: "x64"
+      - name: Clone aggregator and install deps
+        run: |
+          git clone --depth 1 https://github.com/wzdnzd/aggregator /tmp/aggregator
+          pip3 install -r /tmp/aggregator/requirements.txt
+      - name: Collect free nodes (alive-checked)
+        run: |
+          cd /tmp/aggregator
+          timeout 1500 python -u subscribe/collect.py --all --overwrite -p 3 -n 128 -d 3000 -t clash v2ray || true
+          ls -la data/ || true
+      - name: Publish subscription files
+        run: |
+          mkdir -p sub
+          found=0
+          for f in /tmp/aggregator/data/*; do
+            [ -f "$f" ] || continue
+            base=$(basename "$f")
+            case "$base" in
+              *.yaml|*.yml) cp "$f" sub/clash.yaml; found=1;;
+              *v2ray*|*.txt)
+                if [ "$base" != "subscribes.txt" ] && [ "$base" != "valid-domains.txt" ]; then
+                  cp "$f" sub/v2ray.txt; found=1
+                fi;;
+            esac
+          done
+          ls -la sub/ || true
+          if [ "$found" = "0" ]; then echo "no subscription output"; exit 1; fi
+          {
+            echo "updated: $(date '+%Y-%m-%d %H:%M %Z')"
+            echo "clash_nodes: $(grep -c 'name:' sub/clash.yaml 2>/dev/null || echo 0)"
+            if [ -f sub/v2ray.txt ]; then
+              echo "v2ray_lines: $(wc -l < sub/v2ray.txt)"
+            fi
+          } > sub/STATUS.txt
+          cat sub/STATUS.txt
+      - name: Commit back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sub/
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore: update free proxy subscription $(date '+%Y-%m-%d %H:%M')"
+          git push
