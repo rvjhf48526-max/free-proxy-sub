@@ -1,4 +1,4 @@
-updated: 2026-12-27 04:10 
-clash_nodes: 48
+updated: 2026-12-27 07:42 
+clash_nodes: 0
 v2ray_lines: 346
 sources: awesome-vpn/awesome-vpn, Pawdroid/Free-servers, DaBao-Lee/V2RayN-NodeShare
