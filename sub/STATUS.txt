@@ -1,3 +1,130 @@
-updated: 2026-12-26 11:12 CST
+updated: 2026-12-26 11:29 CST
 clash_nodes: 0
-v2ray_lines: 51
+v2ray_bytes: 0
+data_files:
+total 24
+drwxr-xr-x  2 runner runner 4096 Dec 26 11:17 .
+drwxr-xr-x 11 runner runner 4096 Dec 26 11:15 ..
+-rw-r--r--  1 runner runner 8978 Dec 26 11:22 coupons.txt
+-rw-r--r--  1 runner runner 2229 Dec 26 11:23 domains.txt
+--- collect log tail ---
+2026-12-26 11:19:52 workflow.py [line:95] INFO: finished fetch proxy: name=[wwwokvpncc-l2ok]	id=[-1]	domain=[https://www.okvpn.cc]	count=[0]
+2026-12-26 11:19:52 workflow.py [line:61] INFO: start fetch proxy: name=[loginfuguilol-h2a57]	id=[-1]	domain=[https://login.fugui.lol]
+2026-12-26 11:19:52 airport.py [line:295] INFO: achieved max retry when register, domain: https://my.qqsw.im
+2026-12-26 11:19:52 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://my.qqsw.im
+2026-12-26 11:19:52 workflow.py [line:95] INFO: finished fetch proxy: name=[myqqswim-tk9]	id=[-1]	domain=[https://my.qqsw.im]	count=[0]
+2026-12-26 11:19:52 workflow.py [line:61] INFO: start fetch proxy: name=[myyueto-1u83]	id=[-1]	domain=[https://my.yue.to]
+2026-12-26 11:19:53 airport.py [line:295] INFO: achieved max retry when register, domain: https://my.yue.to
+2026-12-26 11:19:53 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://my.yue.to
+2026-12-26 11:19:53 workflow.py [line:95] INFO: finished fetch proxy: name=[myyueto-1u83]	id=[-1]	domain=[https://my.yue.to]	count=[0]
+2026-12-26 11:19:53 workflow.py [line:61] INFO: start fetch proxy: name=[ayfgocc-b2vx]	id=[-1]	domain=[https://a.yfgo.cc]
+2026-12-26 11:19:53 renewal.py [line:278] ERROR: [CheckError] URL: login.fugui.lol
+2026-12-26 11:19:53 airport.py [line:380] INFO: not exists free plan, domain: https://login.fugui.lol
+2026-12-26 11:19:54 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://aka.veri-tickets.top/dafudagui?token=MzI***hNg
+2026-12-26 11:19:54 workflow.py [line:95] INFO: finished fetch proxy: name=[loginfuguilol-h2a57]	id=[-1]	domain=[https://login.fugui.lol]	count=[0]
+2026-12-26 11:19:54 workflow.py [line:61] INFO: start fetch proxy: name=[5yjcxyz-bfq]	id=[-1]	domain=[https://5yjc.xyz]
+2026-12-26 11:19:55 airport.py [line:295] INFO: achieved max retry when register, domain: https://5yjc.xyz
+2026-12-26 11:19:55 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://5yjc.xyz
+2026-12-26 11:19:55 workflow.py [line:95] INFO: finished fetch proxy: name=[5yjcxyz-bfq]	id=[-1]	domain=[https://5yjc.xyz]	count=[0]
+2026-12-26 11:19:55 workflow.py [line:61] INFO: start fetch proxy: name=[dashsuwangcloudxyz-a7pvx]	id=[-1]	domain=[https://dash.suwangcloud.xyz]
+2026-12-26 11:19:56 airport.py [line:295] INFO: achieved max retry when register, domain: https://a.yfgo.cc
+2026-12-26 11:19:56 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://a.yfgo.cc
+2026-12-26 11:19:56 workflow.py [line:95] INFO: finished fetch proxy: name=[ayfgocc-b2vx]	id=[-1]	domain=[https://a.yfgo.cc]	count=[0]
+2026-12-26 11:19:56 workflow.py [line:61] INFO: start fetch proxy: name=[wwwyingzi01com-eif]	id=[-1]	domain=[https://www.yingzi01.com]
+2026-12-26 11:19:58 airport.py [line:380] INFO: not exists free plan, domain: https://www.yingzi01.com
+2026-12-26 11:19:59 airport.py [line:380] INFO: not exists free plan, domain: https://xboard.mk8s.cn
+2026-12-26 11:20:00 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://144.34.150.72:4600/api/v1/client/subscribe?token=002***a96
+2026-12-26 11:20:00 workflow.py [line:95] INFO: finished fetch proxy: name=[wwwyingzi01com-eif]	id=[-1]	domain=[https://www.yingzi01.com]	count=[0]
+2026-12-26 11:20:00 workflow.py [line:61] INFO: start fetch proxy: name=[wwweggieart-wg7u]	id=[-1]	domain=[http://www.eggie.art]
+2026-12-26 11:20:01 airport.py [line:295] INFO: achieved max retry when register, domain: http://www.eggie.art
+2026-12-26 11:20:01 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: http://www.eggie.art
+2026-12-26 11:20:01 workflow.py [line:95] INFO: finished fetch proxy: name=[wwweggieart-wg7u]	id=[-1]	domain=[http://www.eggie.art]	count=[0]
+2026-12-26 11:20:01 workflow.py [line:61] INFO: start fetch proxy: name=[mysunnyjiasucom-1q5s]	id=[-1]	domain=[https://my.sunnyjiasu.com]
+2026-12-26 11:20:02 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://xboard.mk8s.cn/s/6a5***552
+2026-12-26 11:20:02 workflow.py [line:95] INFO: finished fetch proxy: name=[xboardmk8scn-ujxd]	id=[-1]	domain=[https://xboard.mk8s.cn]	count=[0]
+2026-12-26 11:20:05 airport.py [line:295] INFO: achieved max retry when register, domain: https://my.sunnyjiasu.com
+2026-12-26 11:20:05 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://my.sunnyjiasu.com
+2026-12-26 11:20:05 workflow.py [line:95] INFO: finished fetch proxy: name=[mysunnyjiasucom-1q5s]	id=[-1]	domain=[https://my.sunnyjiasu.com]	count=[0]
+2026-12-26 11:21:54 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://kukeyun.cc
+2026-12-26 11:21:54 workflow.py [line:95] INFO: finished fetch proxy: name=[kukeyuncc-cfe]	id=[-1]	domain=[https://kukeyun.cc]	count=[0]
+2026-12-26 11:21:54 workflow.py [line:61] INFO: start fetch proxy: name=[yuntongorg-h0tf]	id=[-1]	domain=[https://yuntong.org]
+2026-12-26 11:21:56 airport.py [line:380] INFO: not exists free plan, domain: https://yuntong.org
+2026-12-26 11:21:56 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://www.dukadi.one/s/743***df1
+2026-12-26 11:21:56 workflow.py [line:95] INFO: finished fetch proxy: name=[yuntongorg-h0tf]	id=[-1]	domain=[https://yuntong.org]	count=[0]
+2026-12-26 11:21:56 workflow.py [line:61] INFO: start fetch proxy: name=[anniueepzauorg-edu]	id=[-1]	domain=[https://anniu.eepzau.org]
+2026-12-26 11:21:57 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://dash.suwangcloud.xyz
+2026-12-26 11:21:57 workflow.py [line:95] INFO: finished fetch proxy: name=[dashsuwangcloudxyz-a7pvx]	id=[-1]	domain=[https://dash.suwangcloud.xyz]	count=[0]
+2026-12-26 11:21:57 workflow.py [line:61] INFO: start fetch proxy: name=[login966fuguilol-z30d]	id=[-1]	domain=[https://login966.fugui.lol]
+2026-12-26 11:21:57 airport.py [line:380] INFO: not exists free plan, domain: https://login966.fugui.lol
+2026-12-26 11:21:58 airport.py [line:295] INFO: achieved max retry when register, domain: https://anniu.eepzau.org
+2026-12-26 11:21:58 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://anniu.eepzau.org
+2026-12-26 11:21:58 workflow.py [line:95] INFO: finished fetch proxy: name=[anniueepzauorg-edu]	id=[-1]	domain=[https://anniu.eepzau.org]	count=[0]
+2026-12-26 11:21:58 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://aka.veri-tickets.top/dafudagui?token=MzI***lMw
+2026-12-26 11:21:58 workflow.py [line:95] INFO: finished fetch proxy: name=[login966fuguilol-z30d]	id=[-1]	domain=[https://login966.fugui.lol]	count=[0]
+2026-12-26 11:21:58 workflow.py [line:61] INFO: start fetch proxy: name=[hkaoyouus-ylum]	id=[-1]	domain=[https://hk.aoyou.us]
+2026-12-26 11:21:59 mailtm.py [line:106] ERROR: [MailTMError] cannot found any email domains from remote, domain: https://api.mail.tm
+2026-12-26 11:21:59 airport.py [line:493] ERROR: cannot create temporary email account, site: https://hk.aoyou.us
+2026-12-26 11:21:59 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://hk.aoyou.us
+2026-12-26 11:21:59 workflow.py [line:95] INFO: finished fetch proxy: name=[hkaoyouus-ylum]	id=[-1]	domain=[https://hk.aoyou.us]	count=[0]
+2026-12-26 11:21:59 utils.py [line:580] INFO: [Concurrent] multi-process concurrent execute [executewrapper] finished, count: 51, cost: 266.26s
+2026-12-26 11:21:59 collect.py [line:247] ERROR: exit because cannot fetch any proxy node
+2026-12-26 11:26:03 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://交个朋友.com
+2026-12-26 11:26:03 workflow.py [line:95] INFO: finished fetch proxy: name=[交个朋友com-gvq]	id=[-1]	domain=[https://交个朋友.com]	count=[0]
+2026-12-26 11:26:03 workflow.py [line:61] INFO: start fetch proxy: name=[ayfgocc-r0lw3]	id=[-1]	domain=[https://a.yfgo.cc]
+2026-12-26 11:26:07 airport.py [line:295] INFO: achieved max retry when register, domain: https://a.yfgo.cc
+2026-12-26 11:26:07 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://a.yfgo.cc
+2026-12-26 11:26:07 workflow.py [line:95] INFO: finished fetch proxy: name=[ayfgocc-r0lw3]	id=[-1]	domain=[https://a.yfgo.cc]	count=[0]
+2026-12-26 11:26:07 workflow.py [line:61] INFO: start fetch proxy: name=[wwwyingzi01com-1ijd8]	id=[-1]	domain=[https://www.yingzi01.com]
+2026-12-26 11:26:09 airport.py [line:380] INFO: not exists free plan, domain: https://www.yingzi01.com
+2026-12-26 11:26:10 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://144.34.150.72:4600/api/v1/client/subscribe?token=f34***ba4
+2026-12-26 11:26:10 workflow.py [line:95] INFO: finished fetch proxy: name=[wwwyingzi01com-1ijd8]	id=[-1]	domain=[https://www.yingzi01.com]	count=[0]
+2026-12-26 11:26:10 workflow.py [line:61] INFO: start fetch proxy: name=[wwweggieart-n418]	id=[-1]	domain=[http://www.eggie.art]
+2026-12-26 11:26:11 airport.py [line:295] INFO: achieved max retry when register, domain: http://www.eggie.art
+2026-12-26 11:26:11 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: http://www.eggie.art
+2026-12-26 11:26:11 workflow.py [line:95] INFO: finished fetch proxy: name=[wwweggieart-n418]	id=[-1]	domain=[http://www.eggie.art]	count=[0]
+2026-12-26 11:26:11 workflow.py [line:61] INFO: start fetch proxy: name=[mysunnyjiasucom-ecw]	id=[-1]	domain=[https://my.sunnyjiasu.com]
+2026-12-26 11:26:14 airport.py [line:295] INFO: achieved max retry when register, domain: https://my.sunnyjiasu.com
+2026-12-26 11:26:14 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://my.sunnyjiasu.com
+2026-12-26 11:26:14 workflow.py [line:95] INFO: finished fetch proxy: name=[mysunnyjiasucom-ecw]	id=[-1]	domain=[https://my.sunnyjiasu.com]	count=[0]
+2026-12-26 11:26:14 workflow.py [line:61] INFO: start fetch proxy: name=[dashsuwangcloudxyz-bdf2]	id=[-1]	domain=[https://dash.suwangcloud.xyz]
+2026-12-26 11:26:15 mailtm.py [line:106] ERROR: [MailTMError] cannot found any email domains from remote, domain: https://api.mail.tm
+2026-12-26 11:26:15 airport.py [line:493] ERROR: cannot create temporary email account, site: https://dash.suwangcloud.xyz
+2026-12-26 11:26:15 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://dash.suwangcloud.xyz
+2026-12-26 11:26:15 workflow.py [line:95] INFO: finished fetch proxy: name=[dashsuwangcloudxyz-bdf2]	id=[-1]	domain=[https://dash.suwangcloud.xyz]	count=[0]
+2026-12-26 11:26:15 workflow.py [line:61] INFO: start fetch proxy: name=[login966fuguilol-n87]	id=[-1]	domain=[https://login966.fugui.lol]
+2026-12-26 11:26:16 airport.py [line:380] INFO: not exists free plan, domain: https://login966.fugui.lol
+2026-12-26 11:26:16 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://aka.veri-tickets.top/dafudagui?token=MzI***xYg
+2026-12-26 11:26:16 workflow.py [line:95] INFO: finished fetch proxy: name=[login966fuguilol-n87]	id=[-1]	domain=[https://login966.fugui.lol]	count=[0]
+2026-12-26 11:26:16 workflow.py [line:61] INFO: start fetch proxy: name=[hkaoyouus-dvrb6]	id=[-1]	domain=[https://hk.aoyou.us]
+2026-12-26 11:27:47 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://www.hemboc.online
+2026-12-26 11:27:47 workflow.py [line:95] INFO: finished fetch proxy: name=[wwwhemboconline-y3g67]	id=[-1]	domain=[https://www.hemboc.online]	count=[0]
+2026-12-26 11:27:47 workflow.py [line:61] INFO: start fetch proxy: name=[wwwhembocstore-rfv]	id=[-1]	domain=[https://www.hemboc.store]
+2026-12-26 11:27:48 mailtm.py [line:106] ERROR: [MailTMError] cannot found any email domains from remote, domain: https://api.mail.tm
+2026-12-26 11:27:48 airport.py [line:493] ERROR: cannot create temporary email account, site: https://www.hemboc.store
+2026-12-26 11:27:48 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://www.hemboc.store
+2026-12-26 11:27:48 workflow.py [line:95] INFO: finished fetch proxy: name=[wwwhembocstore-rfv]	id=[-1]	domain=[https://www.hemboc.store]	count=[0]
+2026-12-26 11:27:50 airport.py [line:510] ERROR: receiving mail timeout, site: https://vnf.nekomura.top, address: https://www.moakt.com/zh, email: 4iry3ik@tmpeml.com
+2026-12-26 11:27:53 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://vnf.nekomura.top
+2026-12-26 11:27:53 workflow.py [line:95] INFO: finished fetch proxy: name=[vnfnekomuratop-twu]	id=[-1]	domain=[https://vnf.nekomura.top]	count=[0]
+2026-12-26 11:27:53 workflow.py [line:61] INFO: start fetch proxy: name=[xboardmk8scn-4cht]	id=[-1]	domain=[https://xboard.mk8s.cn]
+2026-12-26 11:28:04 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://kukeyun.cc
+2026-12-26 11:28:04 workflow.py [line:95] INFO: finished fetch proxy: name=[kukeyuncc-cbeg]	id=[-1]	domain=[https://kukeyun.cc]	count=[0]
+2026-12-26 11:28:04 workflow.py [line:61] INFO: start fetch proxy: name=[yuntongorg-i8s7]	id=[-1]	domain=[https://yuntong.org]
+2026-12-26 11:28:05 airport.py [line:380] INFO: not exists free plan, domain: https://yuntong.org
+2026-12-26 11:28:05 airport.py [line:582] ERROR: [ParseError] cannot found any proxies, subscribe: https://www.dukadi.one/s/f38***10d
+2026-12-26 11:28:05 workflow.py [line:95] INFO: finished fetch proxy: name=[yuntongorg-i8s7]	id=[-1]	domain=[https://yuntong.org]	count=[0]
+2026-12-26 11:28:05 workflow.py [line:61] INFO: start fetch proxy: name=[anniueepzauorg-wf3jc]	id=[-1]	domain=[https://anniu.eepzau.org]
+2026-12-26 11:28:07 airport.py [line:295] INFO: achieved max retry when register, domain: https://anniu.eepzau.org
+2026-12-26 11:28:07 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://anniu.eepzau.org
+2026-12-26 11:28:07 workflow.py [line:95] INFO: finished fetch proxy: name=[anniueepzauorg-wf3jc]	id=[-1]	domain=[https://anniu.eepzau.org]	count=[0]
+2026-12-26 11:28:20 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://hk.aoyou.us
+2026-12-26 11:28:20 workflow.py [line:95] INFO: finished fetch proxy: name=[hkaoyouus-dvrb6]	id=[-1]	domain=[https://hk.aoyou.us]	count=[0]
+2026-12-26 11:28:20 workflow.py [line:61] INFO: start fetch proxy: name=[gz-cloudtop-39z]	id=[-1]	domain=[https://gz-cloud.top]
+2026-12-26 11:28:20 airport.py [line:295] INFO: achieved max retry when register, domain: https://gz-cloud.top
+2026-12-26 11:28:20 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://gz-cloud.top
+2026-12-26 11:28:20 workflow.py [line:95] INFO: finished fetch proxy: name=[gz-cloudtop-39z]	id=[-1]	domain=[https://gz-cloud.top]	count=[0]
+2026-12-26 11:29:05 airport.py [line:295] INFO: achieved max retry when register, domain: https://xboard.mk8s.cn
+2026-12-26 11:29:05 airport.py [line:610] ERROR: [ParseError] cannot found any proxies because node input is empty, domain: https://xboard.mk8s.cn
+2026-12-26 11:29:05 workflow.py [line:95] INFO: finished fetch proxy: name=[xboardmk8scn-4cht]	id=[-1]	domain=[https://xboard.mk8s.cn]	count=[0]
+2026-12-26 11:29:05 utils.py [line:580] INFO: [Concurrent] multi-process concurrent execute [executewrapper] finished, count: 52, cost: 327.22s
+2026-12-26 11:29:05 collect.py [line:247] ERROR: exit because cannot fetch any proxy node
